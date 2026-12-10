@@ -1,0 +1,33 @@
+# DocMind AI 2.0 — API runtime dependencies
+# Local profile (no external services) is fully supported by this set.
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pydantic-settings==2.16.4
+email-validator==2.4.0
+SQLAlchemy==2.1.10
+aiosqlite==0.22.1
+asyncpg==0.30.0
+alembic==1.20.1
+PyJWT==2.15.1
+argon2-cffi==25.1.0
+python-dotenv==1.2.4
+
+# Retrieval / document parsing
+numpy==2.5.5
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+torch==2.15.0
+pymupdf==1.28.2
+python-docx==1.2.0
+openpyxl==3.1.5
+pillow==13.0.0
+
+# Optional services used by the production profile (imported lazily)
+qdrant-client==1.20.0
+redis==8.2.0
+celery==5.7.0
+
+# HTTP client used by the smoke/evaluation scripts and provider adapters
+httpx==0.29.0

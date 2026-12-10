@@ -1,0 +1,1889 @@
+{
+  "generated_at": "20261209T154714Z",
+  "dataset": {
+    "questions": 56,
+    "path": "evaluation\\questions.jsonl"
+  },
+  "config": {
+    "top_k": 20,
+    "eval_k": 5,
+    "embedding_backend": "BAAI/bge-small-en-v1.5",
+    "embedding_dim": 384,
+    "reranker": "lexical",
+    "documents": 3,
+    "chunks": 9
+  },
+  "metrics": {
+    "dense": {
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.828,
+      "page_top1_accuracy": 0.6964,
+      "avg_latency_ms": 27.4,
+      "questions": 56
+    },
+    "hybrid": {
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.9286,
+      "page_top1_accuracy": 0.8571,
+      "avg_latency_ms": 32.01,
+      "questions": 56
+    },
+    "hybrid_rerank": {
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.9732,
+      "page_top1_accuracy": 0.9464,
+      "avg_latency_ms": 36.22,
+      "questions": 56
+    }
+  },
+  "per_question": [
+    {
+      "id": "fin-01",
+      "question": "What was total revenue in the third quarter of fiscal year 2026?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.28,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.59,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 41.01,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-02",
+      "question": "How much did revenue increase compared with Q2?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 48.0,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.37,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 40.11,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-03",
+      "question": "How much subscription revenue was contributed?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.5,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 38.86,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.9,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-04",
+      "question": "What did professional services contribute to revenue?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.43,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.97,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 38.42,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-05",
+      "question": "How did gross margin change?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 23.25,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.86,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 37.7,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-06",
+      "question": "What were operating expenses?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.3333,
+          "page_top1": 0.0,
+          "latency_ms": 27.84,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 28.2,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 37.48,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "fin-07",
+      "question": "How much was spent on research and development?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 29.5,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 32.52,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 32.47,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "fin-08",
+      "question": "How much was spent on sales and marketing?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 26.35,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 33.28,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 34.99,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "fin-09",
+      "question": "What was net income in the quarter?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 22.82,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.77,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 38.43,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-10",
+      "question": "What was the net loss in the previous quarter?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.38,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.69,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.71,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-11",
+      "question": "What were cash and cash equivalents on 30 September 2026?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.25,
+          "page_top1": 0.0,
+          "latency_ms": 31.02,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.03,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.77,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "fin-12",
+      "question": "How many active customers did the company end the quarter with?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 24.29,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 36.49,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 37.25,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "fin-13",
+      "question": "What was net revenue retention?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.3333,
+          "page_top1": 0.0,
+          "latency_ms": 27.13,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 25.32,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.91,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "fin-14",
+      "question": "What was the average annual contract value?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.21,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 35.65,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 40.23,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "fin-15",
+      "question": "What share of total revenue do enterprise customers represent?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.29,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 35.01,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 39.66,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "fin-16",
+      "question": "What is the annual customer churn rate?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 23.09,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.62,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.86,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "fin-17",
+      "question": "What was the support response time for enterprise accounts?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.55,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.7,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 36.79,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "fin-18",
+      "question": "How many employees were hired during the quarter?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.53,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.42,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.56,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "fin-19",
+      "question": "What is the Q4 revenue guidance range?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 25.44,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.04,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 36.99,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "fin-20",
+      "question": "What research and development budget did the board approve for Q4?",
+      "document": "Q3_Financial_Report.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 24.71,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.38,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 43.05,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "ven-01",
+      "question": "Which two parties entered into the Master Services Agreement?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.76,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.71,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 35.06,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-02",
+      "question": "What is the effective date of the agreement?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 25.3,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.73,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.11,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-03",
+      "question": "What services will Brightline provide?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 21.88,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.77,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 36.63,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-04",
+      "question": "For how long does the agreement run?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 23.07,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 28.88,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.62,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-05",
+      "question": "What is the total contract value?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 28.84,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 30.0,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.75,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-06",
+      "question": "How much are the quarterly instalments?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.2,
+          "page_top1": 0.0,
+          "latency_ms": 30.53,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 38.97,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 42.07,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-07",
+      "question": "Within how many days are invoices due?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 26.73,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.45,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 37.12,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-08",
+      "question": "How much notice is required to terminate for convenience?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 26.59,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.5,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.67,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-09",
+      "question": "How long does a party have to cure a material breach?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.25,
+          "page_top1": 0.0,
+          "latency_ms": 31.27,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 32.59,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.87,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "ven-10",
+      "question": "How long do confidentiality obligations survive termination?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 23.13,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.99,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 35.41,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "ven-11",
+      "question": "How long are trade secrets protected?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.09,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.59,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.93,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "ven-12",
+      "question": "Within how many hours must a personal data breach be reported?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.78,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.52,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.08,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "ven-13",
+      "question": "How is Brightline's aggregate liability capped?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.29,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.97,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.2,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "ven-14",
+      "question": "What is the monthly service level objective for availability?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 25.31,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.17,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 40.91,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "ven-15",
+      "question": "What service credit applies if availability falls below 99.5 percent?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.91,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.19,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.55,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "ven-16",
+      "question": "What security certification must Brightline maintain?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 30.52,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.55,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 36.95,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "ven-17",
+      "question": "Which state's laws govern the agreement?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 24.79,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 33.36,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 41.42,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "ven-18",
+      "question": "What must Brightline process personal data only on?",
+      "document": "Vendor_Agreement.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.15,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.2,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 35.92,
+          "top_document": "Vendor_Agreement.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-01",
+      "question": "What three themes does the 2026 roadmap focus on?",
+      "document": "Product_Roadmap.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.61,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.95,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.96,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "road-02",
+      "question": "What did the team ship in Q1 2026?",
+      "document": "Product_Roadmap.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 23.43,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 33.04,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 39.07,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "road-03",
+      "question": "By how much did hybrid search reduce unsupported answers?",
+      "document": "Product_Roadmap.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.33,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.44,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 38.14,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "road-04",
+      "question": "What was delivered in Q2 2026?",
+      "document": "Product_Roadmap.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 28.33,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.24,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.8,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "road-05",
+      "question": "What adoption level did the AI Studio summariser reach?",
+      "document": "Product_Roadmap.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.25,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.48,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 35.4,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        }
+      }
+    },
+    {
+      "id": "road-06",
+      "question": "What will Q3 2026 introduce?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 24.11,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.31,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 36.92,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-07",
+      "question": "What does Q4 2026 plan include?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 25.98,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.45,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 37.81,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-08",
+      "question": "Which default hosted model will the team evaluate?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 29.4,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.6,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.18,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-09",
+      "question": "What is the target for median answer latency in Q4?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.15,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.46,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.88,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-10",
+      "question": "What is the target for citation click-through?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 25.55,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.28,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 39.52,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-11",
+      "question": "What positive feedback target is set for Q4?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 29.13,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 37.58,
+          "top_document": "Q3_Financial_Report.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 44.05,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-12",
+      "question": "How large is the assumed team?",
+      "document": "Product_Roadmap.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.12,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.18,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 36.22,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "road-13",
+      "question": "When is a dedicated security engineer planned?",
+      "document": "Product_Roadmap.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 23.5,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.33,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 34.91,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "road-14",
+      "question": "What risks does the roadmap identify?",
+      "document": "Product_Roadmap.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.23,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 28.08,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 40.11,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "road-15",
+      "question": "What third-party dependency is listed as a risk?",
+      "document": "Product_Roadmap.pdf",
+      "page": 3,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 26.95,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.22,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 30.79,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 3
+        }
+      }
+    },
+    {
+      "id": "road-16",
+      "question": "What document viewer improvement is planned?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "page_top1": 0.0,
+          "latency_ms": 27.46,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 33.61,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 35.72,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-17",
+      "question": "What structured data capability is planned for Q4?",
+      "document": "Product_Roadmap.pdf",
+      "page": 2,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 24.24,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.18,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 40.09,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 2
+        }
+      }
+    },
+    {
+      "id": "road-18",
+      "question": "What is Q1 2026 described as shipping besides hybrid search?",
+      "document": "Product_Roadmap.pdf",
+      "page": 1,
+      "gold_chunks": 1,
+      "results": {
+        "dense": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 27.33,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 31.93,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        },
+        "hybrid_rerank": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "page_top1": 1.0,
+          "latency_ms": 32.99,
+          "top_document": "Product_Roadmap.pdf",
+          "top_page": 1
+        }
+      }
+    }
+  ]
+}

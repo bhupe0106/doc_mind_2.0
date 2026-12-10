@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.turbo
+*.tsbuildinfo
+.env.local
+.git
+playwright-report
+test-results

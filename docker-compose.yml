@@ -1,0 +1,134 @@
+name: docmind
+
+# Full production-style stack: PostgreSQL, Redis, Qdrant, Celery worker, API and web.
+# Set SECRET_KEY (and a real LLM key if you want generative answers) before `docker compose up`.
+# The local zero-service profile (SQLite + SQL vectors + inline ingestion) needs none of this.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docmind
+      POSTGRES_PASSWORD: docmind
+      POSTGRES_DB: docmind
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docmind -d docmind"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./apps/api
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY before starting the stack}
+      DATABASE_URL: postgresql+asyncpg://docmind:docmind@postgres:5432/docmind
+      REDIS_URL: redis://redis:6379/0
+      CACHE_ENABLED: "true"
+      INGEST_MODE: celery
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      VECTOR_STORE: qdrant
+      QDRANT_URL: http://qdrant:6333
+      STORAGE_PROVIDER: local
+      STORAGE_LOCAL_PATH: /app/storage
+      CORS_ORIGINS: http://localhost:3000
+      FRONTEND_URL: http://localhost:3000
+      COOKIE_SECURE: "false"
+      EMBEDDING_BACKEND: auto
+      RERANKER_BACKEND: auto
+      LLM_PROVIDER: ${LLM_PROVIDER:-extractive}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - storage_data:/app/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./apps/api
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "--loglevel=info"]
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY before starting the stack}
+      DATABASE_URL: postgresql+asyncpg://docmind:docmind@postgres:5432/docmind
+      REDIS_URL: redis://redis:6379/0
+      INGEST_MODE: celery
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      VECTOR_STORE: qdrant
+      QDRANT_URL: http://qdrant:6333
+      STORAGE_PROVIDER: local
+      STORAGE_LOCAL_PATH: /app/storage
+      EMBEDDING_BACKEND: auto
+      RERANKER_BACKEND: auto
+      LLM_PROVIDER: ${LLM_PROVIDER:-extractive}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - storage_data:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    environment:
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  storage_data:
