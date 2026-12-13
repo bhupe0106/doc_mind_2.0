@@ -93,7 +93,10 @@ class Settings(BaseSettings):
     s3_public_base_url: str = ""
 
     # --- Uploads -------------------------------------------------------------
-    max_upload_size_mb: int = 25
+    max_upload_size_mb: int = Field(default=10, ge=1)
+    max_documents_per_user: int = Field(default=5, ge=1)
+    max_storage_per_user_mb: int = Field(default=25, ge=1)
+    max_total_storage_bytes: int = Field(default=8_000_000_000, ge=1)
     allowed_extensions: str = "pdf,docx,txt,csv,xlsx,png,jpg,jpeg"
 
     # --- Auth / security -----------------------------------------------------

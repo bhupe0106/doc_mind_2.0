@@ -67,10 +67,13 @@ are still subject to the same scoped queries and are audited.
   not pass as a document.
 - **Filename sanitisation**: strips paths, control-like characters and `..`, limits to
   255 characters, and requires an extension.
-- **Size limits**: `MAX_UPLOAD_SIZE_MB` (default 25) and a per-request file count.
+- **Size limits**: `MAX_UPLOAD_SIZE_MB` (default 10 MiB) and a per-request file count.
 - **Storage traversal defence**: keys are resolved under the storage root and blocked if
   they escape it; writes go to a temporary file and are atomically renamed.
-- **Workspace storage quota** is checked before accepting a file.
+- **Account and application storage quotas** count uploaded documents across workspaces,
+  including failed and in-flight documents. PostgreSQL transaction advisory locks
+  serialize reservations across API replicas; the SQLite profile is single-process.
+  A failed cleanup does not release the quota. Use a dedicated private storage bucket.
 - **Parser limits**: `MAX_PAGES_PER_DOCUMENT`, `MAX_CHUNKS_PER_DOCUMENT` and
   `PARSER_TIMEOUT_SECONDS` bound resource use.
 - **Request validation** is centralised through Pydantic; the error envelope never

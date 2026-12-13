@@ -57,6 +57,14 @@ export interface Document {
   updated_at: string;
 }
 
+export interface DocumentQuota {
+  max_file_bytes: number;
+  max_documents: number;
+  max_storage_bytes: number;
+  used_documents: number;
+  used_storage_bytes: number;
+}
+
 export interface DocumentUploadResult {
   document: Document;
   duplicate: boolean;

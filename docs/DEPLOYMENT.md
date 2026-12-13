@@ -219,3 +219,31 @@ A missing LLM key is reported as `not_configured`, not as an unhealthy database.
 - [ ] `/api/health` and `/api/ready` monitored.
 - [ ] Backups and log retention configured.
 - [ ] Smoke test run against staging.
+
+
+## Storage budget safeguards
+
+Defaults (also set these explicitly in existing local and production environments):
+
+```dotenv
+MAX_UPLOAD_SIZE_MB=10
+MAX_DOCUMENTS_PER_USER=5
+MAX_STORAGE_PER_USER_MB=25
+MAX_TOTAL_STORAGE_BYTES=8000000000
+```
+
+The first and third limits use binary MiB, and the last uses decimal bytes to
+leave headroom below a 10 GB storage allowance. The limit applies to original
+document bytes tracked by SQL, including upload reservations. It is not a cloud
+provider billing cap: object versions, manually added or pre-existing orphan
+objects, operation counts, other buckets, database storage and model requests
+are not included. Use a dedicated private bucket and monitor provider usage
+and billing independently. Existing over-quota documents are retained, and new
+unique uploads are rejected until usage falls below the limits.
+
+A process crash during an upload leaves its reservation in status `uploading`
+to avoid unaccounted objects. If this state is stale, an operator must first stop
+or confirm the original uploader is no longer running and then mark the document
+failed before retrying deletion through the API. Never clear a reservation without
+confirming storage cleanup. The SQLite profile is intended for one API process;
+use PostgreSQL for multiple API processes.

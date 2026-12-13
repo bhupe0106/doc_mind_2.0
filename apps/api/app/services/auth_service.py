@@ -55,6 +55,7 @@ async def create_user(
         full_name=full_name.strip(),
         is_verified=is_verified,
         role=role,
+        storage_quota_mb=settings.max_storage_per_user_mb,
     )
     session.add(user)
     await session.flush()

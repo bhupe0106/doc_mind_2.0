@@ -18,6 +18,7 @@ from app.core.errors import (
     ConflictError,
     NotFoundError,
     PayloadTooLargeError,
+    ProviderError,
     UnsupportedMediaTypeError,
     ValidationError,
 )
@@ -25,6 +26,7 @@ from app.models.document import Document, DocumentJob
 from app.models.enums import DocumentStatus, JobStatus
 from app.models.user import User
 from app.services.ingestion import cleanup_document_resources, enqueue_ingestion
+from app.services.quotas import account_usage, application_usage, quota_mutation, user_quota_mb
 from app.services.storage import build_storage_key, checksum_of, get_storage
 from app.services.usage import log_audit, log_usage
 
@@ -120,53 +122,85 @@ async def store_upload(
     validate_magic(extension, data[:16])
     checksum = checksum_of(data)
 
-    existing = (
-        await session.execute(
-            select(Document).where(
-                Document.workspace_id == workspace_id,
-                Document.checksum_sha256 == checksum,
-                Document.status != DocumentStatus.FAILED.value,
-            )
-        )
-    ).scalars().first()
-    if existing is not None:
-        return UploadOutcome(document=existing, job=None, duplicate=True)
-
-    used = int(
-        (
+    # Reserve the bytes in SQL before writing any object. An in-flight upload
+    # counts toward every quota, even if the process stops before storage.save.
+    async with quota_mutation(session):
+        existing = (
             await session.execute(
-                select(func.coalesce(func.sum(Document.size_bytes), 0)).where(
-                    Document.uploaded_by == user.id
+                select(Document).where(
+                    Document.workspace_id == workspace_id,
+                    Document.checksum_sha256 == checksum,
                 )
             )
-        ).scalar_one()
-    )
-    if used + len(data) > user.storage_quota_mb * 1024 * 1024:
-        raise PayloadTooLargeError("Storage quota exceeded. Delete documents or raise the quota.")
+        ).scalars().first()
+        if existing is not None:
+            if existing.status == DocumentStatus.UPLOADING.value:
+                raise ConflictError("An identical file is already uploading. Try again shortly.", code="duplicate_uploading")
+            if existing.status == DocumentStatus.FAILED.value:
+                raise ConflictError("An identical document already exists. Retry or delete it first.", code="duplicate_failed")
+            await session.commit()
+            return UploadOutcome(document=existing, job=None, duplicate=True)
 
-    document_id = uuid.uuid4()
-    storage_key = build_storage_key(workspace_id, document_id, extension)
-    storage = get_storage()
-    await storage.save(storage_key, data)
+        count, used = await account_usage(session, user.id)
+        if count >= settings.max_documents_per_user:
+            raise PayloadTooLargeError(
+                f"You can store at most {settings.max_documents_per_user} documents across all workspaces. Delete a document to upload another.",
+                code="document_limit_exceeded",
+            )
+        quota_mb = user_quota_mb(user)
+        if used + len(data) > quota_mb * 1024 * 1024:
+            raise PayloadTooLargeError(
+                f"Your {quota_mb} MB storage quota would be exceeded. Delete documents to free space.",
+                code="user_storage_limit_exceeded",
+            )
+        if await application_usage(session) + len(data) > settings.max_total_storage_bytes:
+            raise PayloadTooLargeError(
+                "DocMind has reached its application storage limit. Please try again after space is freed.",
+                code="application_storage_limit_exceeded",
+            )
 
-    mime_type = MIME_BY_EXTENSION.get(extension) or mimetypes.guess_type(filename)[0] or "application/octet-stream"
-    document = Document(
-        id=document_id,
-        workspace_id=workspace_id,
-        folder_id=folder_id,
-        uploaded_by=user.id,
-        name=filename,
-        original_filename=filename,
-        storage_key=storage_key,
-        mime_type=mime_type,
-        extension=extension,
-        size_bytes=len(data),
-        checksum_sha256=checksum,
-        status=DocumentStatus.PENDING.value,
-        tags=tags or [],
-        doc_metadata={},
-    )
-    session.add(document)
+        document_id = uuid.uuid4()
+        storage_key = build_storage_key(workspace_id, document_id, extension)
+        mime_type = MIME_BY_EXTENSION.get(extension) or mimetypes.guess_type(filename)[0] or "application/octet-stream"
+        document = Document(
+            id=document_id,
+            workspace_id=workspace_id,
+            folder_id=folder_id,
+            uploaded_by=user.id,
+            name=filename,
+            original_filename=filename,
+            storage_key=storage_key,
+            mime_type=mime_type,
+            extension=extension,
+            size_bytes=len(data),
+            checksum_sha256=checksum,
+            status=DocumentStatus.UPLOADING.value,
+            tags=tags or [],
+            doc_metadata={},
+        )
+        session.add(document)
+        await session.commit()
+
+    storage = None
+    try:
+        storage = get_storage()
+        await storage.save(storage_key, data)
+    except Exception as exc:
+        logger.exception("Upload storage failed for document %s", document_id)
+        try:
+            if storage is not None:
+                await storage.delete(storage_key)
+        except Exception:
+            # Retain the reservation if a possibly created object cannot be
+            # removed. The failed document remains visible and deletable.
+            document.status = DocumentStatus.FAILED.value
+            document.error_message = "Upload failed; delete this document to retry cleanup."
+        else:
+            await session.delete(document)
+        await session.commit()
+        raise ProviderError("Could not store the document. Please try again.", code="storage_upload_failed") from exc
+
+    document.status = DocumentStatus.PENDING.value
     job = DocumentJob(
         document_id=document_id,
         workspace_id=workspace_id,
@@ -281,30 +315,19 @@ async def delete_document(
     actor: User,
     ip_address: str | None = None,
 ) -> dict:
+    if document.status == DocumentStatus.UPLOADING.value:
+        raise ConflictError("This document is still uploading. Try again shortly.", code="upload_in_progress")
     cleanup = await cleanup_document_resources(
         document.id, document.workspace_id, document.storage_key
     )
+    if not (cleanup["vectors"] and cleanup["storage"]):
+        # Do not release quota if the object could still exist in storage.
+        raise ConflictError("Document cleanup could not finish. Please retry deletion.", code="document_cleanup_failed")
     document_name = document.name
     workspace_id = document.workspace_id
     document_id = document.id
     await session.delete(document)
-    if cleanup["vectors"] and cleanup["storage"]:
-        await session.flush()
     await session.commit()
-
-    if not (cleanup["vectors"] and cleanup["storage"]):
-        # Record a retryable cleanup job for administrators.
-        job = DocumentJob(
-            document_id=document_id,
-            workspace_id=workspace_id,
-            job_type="cleanup",
-            status=JobStatus.FAILED.value,
-            attempts=cleanup["attempts"],
-            error=cleanup.get("error") or "cleanup incomplete",
-            log="Cleanup incomplete; storage/vector objects may remain.",
-        )
-        session.add(job)
-        await session.commit()
 
     await log_audit(
         session,
@@ -325,6 +348,8 @@ async def retry_document(
     document: Document,
     actor: User,
 ) -> DocumentJob:
+    if document.status == DocumentStatus.UPLOADING.value:
+        raise ConflictError("This document is still uploading. Try again shortly.", code="upload_in_progress")
     document.status = DocumentStatus.PENDING.value
     document.error_message = None
     job = DocumentJob(

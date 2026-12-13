@@ -74,3 +74,11 @@ class JobOut(BaseModel):
 class PreviewUrl(BaseModel):
     url: str
     expires_in: int
+
+
+class DocumentQuota(BaseModel):
+    max_file_bytes: int
+    max_documents: int
+    max_storage_bytes: int
+    used_documents: int
+    used_storage_bytes: int

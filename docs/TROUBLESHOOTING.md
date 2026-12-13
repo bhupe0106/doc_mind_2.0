@@ -101,8 +101,12 @@ signatures. Renaming a file is not enough. Check `ALLOWED_EXTENSIONS`.
 
 ### Upload returns `413`
 
-The file exceeds `MAX_UPLOAD_SIZE_MB` (default 25) or the workspace storage quota. Raise
-the limit deliberately, or use the production object store.
+The file exceeds `MAX_UPLOAD_SIZE_MB` (default 10 MiB), the account's document
+or storage limit (default 5 documents / 25 MiB), or the application-wide storage
+cap (default 8 GB). Check the Documents page quota meter or
+`GET /api/v1/documents/quota`. Delete existing documents to free space; raising
+limits can increase cloud costs. HTTP 409 on deletion means cleanup did not
+complete and the quota remains reserved; retry deletion.
 
 ### Scanned PDF has no text
 

@@ -16,8 +16,8 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { api, ApiError, formatBytes } from "@/lib/api";
-import type { Document, DocumentUploadResult, Page } from "@/lib/types";
-import { useWorkspace } from "@/components/providers";
+import type { Document, DocumentQuota, DocumentUploadResult, Page } from "@/lib/types";
+import { useAuth, useWorkspace } from "@/components/providers";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -40,6 +40,7 @@ function iconFor(extension: string) {
 
 export default function DocumentsPage() {
   const { workspaceId, workspace } = useWorkspace();
+  const { user } = useAuth();
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -78,6 +79,13 @@ export default function DocumentsPage() {
     },
   });
 
+  const quota = useQuery({
+    queryKey: ["document-quota", user?.id],
+    queryFn: () => api<DocumentQuota>("/documents/quota"),
+    enabled: Boolean(user?.id),
+  });
+  const limits = quota.data;
+
   const upload = useMutation({
     mutationFn: async () => {
       if (!workspaceId) throw new Error("Select a workspace first.");
@@ -101,6 +109,7 @@ export default function DocumentsPage() {
       setUploadOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["documents"] });
       void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      void queryClient.invalidateQueries({ queryKey: ["document-quota"] });
     },
     onError: (error) => {
       toast({
@@ -108,6 +117,10 @@ export default function DocumentsPage() {
         description: error instanceof ApiError ? error.message : "The file could not be uploaded.",
         variant: "error",
       });
+      // A multi-file request may have saved earlier files before reaching a quota.
+      void queryClient.invalidateQueries({ queryKey: ["documents"] });
+      void queryClient.invalidateQueries({ queryKey: ["document-quota"] });
+      void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
   });
 
@@ -118,6 +131,7 @@ export default function DocumentsPage() {
       setPendingDelete(null);
       void queryClient.invalidateQueries({ queryKey: ["documents"] });
       void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      void queryClient.invalidateQueries({ queryKey: ["document-quota"] });
     },
     onError: (error) => {
       toast({
@@ -129,7 +143,15 @@ export default function DocumentsPage() {
   });
 
   const addFiles = (incoming: FileList | File[]) => {
-    const next = Array.from(incoming).filter((file) => file.size > 0);
+    const selected = Array.from(incoming).filter((file) => file.size > 0);
+    const next = selected.filter((file) => !limits || file.size <= limits.max_file_bytes);
+    if (next.length !== selected.length) {
+      toast({
+        title: "File too large",
+        description: `Each document must be at most ${formatBytes(limits!.max_file_bytes)}.`,
+        variant: "error",
+      });
+    }
     setFiles((current) => [...current, ...next].slice(0, 20));
   };
 
@@ -143,7 +165,7 @@ export default function DocumentsPage() {
         description={`Upload files into ${workspace?.name ?? "your workspace"}. PDFs, Word documents, text, spreadsheets and images are parsed into page-aware chunks.`}
         actions={
           <>
-            <Button variant="outline" onClick={() => query.refetch()} loading={query.isFetching}>
+            <Button variant="outline" onClick={() => { void query.refetch(); void quota.refetch(); }} loading={query.isFetching || quota.isFetching}>
               <RefreshCw className="h-4 w-4" /> Refresh
             </Button>
             <Button onClick={() => setUploadOpen(true)}>
@@ -152,6 +174,24 @@ export default function DocumentsPage() {
           </>
         }
       />
+
+      {limits && (
+        <Card className="mb-4 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div>
+              <p className="font-semibold">Your document quota</p>
+              <p className="text-xs text-muted-foreground">Across all workspaces · {limits.used_documents} of {limits.max_documents} documents</p>
+            </div>
+            <span className="font-medium">{formatBytes(limits.used_storage_bytes)} / {formatBytes(limits.max_storage_bytes)}</span>
+          </div>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Personal storage used" aria-valuenow={limits.used_storage_bytes} aria-valuemin={0} aria-valuemax={Math.max(limits.max_storage_bytes, limits.used_storage_bytes)}>
+            <div className="h-full rounded-full bg-indigo-500" style={{ width: `${Math.min(100, limits.used_storage_bytes / Math.max(1, limits.max_storage_bytes) * 100)}%` }} />
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Maximum {formatBytes(limits.max_file_bytes)} per file. Duplicate files reuse the existing document. Delete documents to free space.
+          </p>
+        </Card>
+      )}
 
       <Card className="mb-4 p-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -314,7 +354,7 @@ export default function DocumentsPage() {
           }
         }}
         title="Upload documents"
-        description="Up to 20 files per request. Duplicate checksums are detected before indexing."
+        description={limits ? `Maximum ${formatBytes(limits.max_file_bytes)} per file · ${limits.max_documents} documents per account · ${formatBytes(limits.max_storage_bytes)} total per account. Duplicate checksums are detected before indexing.` : "Duplicate checksums are detected before indexing. Upload limits are enforced by the API."}
         footer={
           <>
             <Button variant="ghost" onClick={() => setUploadOpen(false)}>Cancel</Button>

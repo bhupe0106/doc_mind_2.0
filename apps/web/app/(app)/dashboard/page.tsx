@@ -179,7 +179,7 @@ export default function DashboardPage() {
           accent="bg-emerald-50 text-emerald-600"
         />
         <StatCard
-          label="Storage used"
+          label="Your storage used"
           value={formatBytes(stats.storage_bytes)}
           hint={`${storagePct}% of ${formatBytes(stats.storage_quota_bytes)} quota`}
           icon={<HardDrive className="h-5 w-5" />}

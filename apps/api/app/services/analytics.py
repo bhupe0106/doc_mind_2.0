@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models.chat import Conversation, Message
+from app.services.quotas import account_usage, user_quota_mb
 from app.models.document import Document, DocumentJob
 from app.models.enums import DocumentStatus, JobStatus, MessageRole
 from app.models.ops import UsageLog, UserFeedback
@@ -63,7 +64,7 @@ async def dashboard(
         )
     ).all()
     by_status = {row[0]: {"count": int(row[1]), "bytes": int(row[2])} for row in status_rows}
-    storage_bytes = sum(item["bytes"] for item in by_status.values())
+    _, storage_bytes = await account_usage(session, user.id)
     indexed = by_status.get(DocumentStatus.INDEXED.value, {"count": 0})["count"]
     processing = (
         by_status.get(DocumentStatus.PROCESSING.value, {"count": 0})["count"]
@@ -200,7 +201,7 @@ async def dashboard(
             active_conversations=active_conversations,
             total_questions=total_questions,
             storage_bytes=storage_bytes,
-            storage_quota_bytes=user.storage_quota_mb * 1024 * 1024,
+            storage_quota_bytes=user_quota_mb(user) * 1024 * 1024,
             documents_this_week=documents_this_week,
             questions_this_week=questions_this_week,
         ),

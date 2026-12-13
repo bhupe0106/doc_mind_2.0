@@ -6,6 +6,9 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
+from app.core.config import settings
+
+
 class UserPublic(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -19,6 +22,11 @@ class UserPublic(BaseModel):
     storage_quota_mb: int
     created_at: datetime
     last_login_at: datetime | None = None
+
+    @field_validator("storage_quota_mb")
+    @classmethod
+    def _effective_storage_quota(cls, value: int) -> int:
+        return max(0, min(value, settings.max_storage_per_user_mb))
 
 
 class RegisterRequest(BaseModel):

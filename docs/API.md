@@ -147,6 +147,7 @@ List endpoints that return `Page[T]` use `page` and `page_size` (max `100`):
 | `DELETE` | `/api/v1/documents/{id}` | Delete the document and cascade its derived data. |
 | `POST` | `/api/v1/documents/{id}/retry` | Re-queue a failed ingestion. |
 | `GET` | `/api/v1/documents/{id}/chunks` | Stored chunks with page/section metadata. |
+| `GET` | `/api/v1/documents/quota` | Caller's account-wide document count, bytes used and configured limits. |
 | `GET` | `/api/v1/documents/{id}/jobs` | Ingestion job history. |
 | `GET` | `/api/v1/documents/{id}/preview-url` | Short-lived preview URL (or the file route). |
 | `GET` | `/api/v1/documents/{id}/file` | Stream the original file with authorization checks. |
@@ -164,7 +165,15 @@ curl -X POST http://127.0.0.1:8010/api/v1/documents/upload \
 
 Accepted extensions: `pdf`, `docx`, `txt`, `csv`, `xlsx`, `png`, `jpg`, `jpeg`.
 Extension checks are backed by magic-byte inspection. Files are limited by
-`MAX_UPLOAD_SIZE_MB` (default 25) and at most 20 files per request.
+`MAX_UPLOAD_SIZE_MB` (default 10 MiB) and at most 20 files per request.
+Each uploader can keep at most `MAX_DOCUMENTS_PER_USER` (5) documents and
+`MAX_STORAGE_PER_USER_MB` (25 MiB) across all workspaces. The application also
+limits tracked original-document bytes to `MAX_TOTAL_STORAGE_BYTES` (8,000,000,000).
+The API returns HTTP 413 with a specific quota error code on rejection.
+Uploads reserve quota before saving files. Identical SHA-256 checksums in the same
+workspace reuse the existing document; concurrent/failed duplicates return HTTP 409
+until the original finishes or is retried/deleted. Multi-file requests may partially
+succeed before a later file is rejected; refresh the library after an error.
 
 ### Conversations and chat
 

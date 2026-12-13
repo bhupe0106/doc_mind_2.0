@@ -12,7 +12,7 @@ from app.api.deps import WorkspaceAccess, client_ip, get_current_user, get_works
 from app.core.database import get_db
 from app.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationError
 from app.models.document import Document
-from app.models.enums import WorkspaceRole
+from app.models.enums import DocumentStatus, WorkspaceRole
 from app.models.user import User
 from app.models.workspace import Folder, Workspace, WorkspaceActivity, WorkspaceMember
 from app.schemas.common import MessageResponse
@@ -29,6 +29,7 @@ from app.schemas.workspace import (
 )
 from app.services.ingestion import cleanup_document_resources
 from app.services.storage import get_storage
+from app.services.quotas import quota_mutation
 from app.services.usage import log_audit
 from app.rag.vector_store import get_vector_store
 
@@ -175,21 +176,26 @@ async def delete_workspace(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ) -> MessageResponse:
-    access = await get_workspace_access(session, user, workspace_id)
-    if not access.is_owner:
-        raise ForbiddenError("Only the workspace owner can delete it.")
-    if access.workspace.is_personal:
-        raise ValidationError("The personal workspace cannot be deleted.")
+    async with quota_mutation(session):
+        access = await get_workspace_access(session, user, workspace_id)
+        if not access.is_owner:
+            raise ForbiddenError("Only the workspace owner can delete it.")
+        if access.workspace.is_personal:
+            raise ValidationError("The personal workspace cannot be deleted.")
 
-    documents = (
-        await session.execute(select(Document).where(Document.workspace_id == workspace_id))
-    ).scalars().all()
-    storage = get_storage()
-    for document in documents:
-        await cleanup_document_resources(document.id, workspace_id, document.storage_key)
-    await get_vector_store().delete_workspace(workspace_id)
-    await session.delete(access.workspace)
-    await session.commit()
+        documents = (
+            await session.execute(select(Document).where(Document.workspace_id == workspace_id))
+        ).scalars().all()
+        if any(doc.status == DocumentStatus.UPLOADING.value for doc in documents):
+            raise ConflictError("A document is still uploading. Try again shortly.", code="upload_in_progress")
+        storage = get_storage()
+        for document in documents:
+            cleanup = await cleanup_document_resources(document.id, workspace_id, document.storage_key)
+            if not (cleanup["vectors"] and cleanup["storage"]):
+                raise ConflictError("Workspace cleanup could not finish. Please retry deletion.", code="workspace_cleanup_failed")
+        await get_vector_store().delete_workspace(workspace_id)
+        await session.delete(access.workspace)
+        await session.commit()
     try:
         # Remove any leftover local directory (best-effort).
         storage_root = getattr(storage, "root", None)

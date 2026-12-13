@@ -21,6 +21,7 @@ from app.schemas.common import MessageResponse, Page
 from app.schemas.document import (
     ChunkOut,
     DocumentOut,
+    DocumentQuota,
     DocumentUpdate,
     DocumentUploadResult,
     JobOut,
@@ -28,6 +29,7 @@ from app.schemas.document import (
 )
 from app.services import documents as document_service
 from app.services.storage import get_storage
+from app.services.quotas import account_usage, quota_mutation, user_quota_mb
 from app.services.usage import log_audit
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
@@ -122,6 +124,21 @@ async def list_tags(
     return sorted(tags)
 
 
+@router.get("/quota", response_model=DocumentQuota)
+async def document_quota(
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_db),
+) -> DocumentQuota:
+    count, used = await account_usage(session, user.id)
+    return DocumentQuota(
+        max_file_bytes=settings.max_upload_bytes,
+        max_documents=settings.max_documents_per_user,
+        max_storage_bytes=user_quota_mb(user) * 1024 * 1024,
+        used_documents=count,
+        used_storage_bytes=used,
+    )
+
+
 @router.get("/{document_id}", response_model=DocumentOut)
 async def get_document(
     document_id: uuid.UUID,
@@ -181,18 +198,17 @@ async def delete_document(
     user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ) -> MessageResponse:
-    document = await session.get(Document, document_id)
-    if document is None:
-        raise NotFoundError("Document not found.")
-    await get_workspace_access(
-        session, user, document.workspace_id, minimum_role=WorkspaceRole.EDITOR.value
-    )
-    result = await document_service.delete_document(
-        session, document=document, actor=user, ip_address=client_ip(request)
-    )
-    cleanup = result["cleanup"]
-    suffix = "" if cleanup["vectors"] and cleanup["storage"] else " Some storage objects are queued for cleanup."
-    return MessageResponse(message=f"Document deleted.{suffix}")
+    async with quota_mutation(session):
+        document = await session.get(Document, document_id)
+        if document is None:
+            raise NotFoundError("Document not found.")
+        await get_workspace_access(
+            session, user, document.workspace_id, minimum_role=WorkspaceRole.EDITOR.value
+        )
+        await document_service.delete_document(
+            session, document=document, actor=user, ip_address=client_ip(request)
+        )
+    return MessageResponse(message="Document deleted.")
 
 
 @router.post("/{document_id}/retry", response_model=JobOut)
